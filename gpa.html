@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة المعدل الجامعي | حساب المعدل من 4 | الجامعات الأردنية</title>
+<link rel="icon" href="logo title (2).png"> 
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+
+<meta name="description" content="
+احسب معدلك الجامعي بدقة باستخدام حاسبة المعدل التراكمي
+لجميع الجامعات الأردنية مثل جامعة آل البيت والجامعة الأردنية وجامعة اليرموك
+">
+  
+<style>
+/* نفس التصميم تماماً */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Tajawal';
+    background:radial-gradient(circle at top,#001a33,#000000 70%);
+    color:white;
+    min-height:100vh;
+    padding-bottom: 50px;
+}
+h1{
+    text-align:center; padding:30px 0 10px; font-weight:900; font-size:32px; color:#00ffff;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+.wrapper{
+    max-width:850px; margin:20px auto; padding:30px;
+    border-radius:28px;
+    background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01));
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(0,255,255,.2);
+    box-shadow:0 0 50px rgba(0,255,255,.1);
+}
+h3{text-align:center;margin:12px 0 18px;font-size:18px;opacity:0.9;}
+.line{height:1px;background:linear-gradient(90deg,transparent,#00ffff,transparent);margin:25px 0;opacity:0.5;}
+.inputs-row { display:flex; gap:15px; justify-content:center; }
+
+input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
+
+input, select {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid rgba(0, 255, 255, 0.3) !important;
+    color: #fff !important;
+    padding: 12px 10px !important;
+    border-radius: 12px !important;
+    font-size: 15px; font-weight: bold; text-align: center; outline: none; width: 100%;
+    transition: 0.3s; box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+input:focus, select:focus { border-color: #00ffff !important; transform: scale(1.02); }
+select option { background: #000; }
+
+.subject{
+    display:flex; gap:8px; padding:10px; margin-bottom: 12px;
+    border-radius:16px; background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.1); align-items: center; transition: 0.3s;
+}
+.subject:hover { background:rgba(255,255,255,0.07); }
+.prev-grade { border-color: rgba(255, 165, 0, 0.4) !important; color: #ffcc80 !important; }
+.prev-grade:focus { border-color: #ff9800 !important; }
+.remove{
+    background:#ff3b3b; border:none; color:white; width: 35px; height: 35px;
+    border-radius:50%; cursor:pointer; font-weight:bold; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+}
+.remove:hover { transform: scale(1.1); }
+.buttons { text-align: center; margin-top: 25px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;}
+.btn { padding:12px 25px; border-radius:15px; border:none; cursor:pointer; font-weight:900; transition: 0.3s; font-family: 'Tajawal'; font-size: 16px; }
+.add { background: #00ffff; color: #000; }
+.add:hover { transform: translateY(-2px); }
+.clear { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+.calc { background: linear-gradient(45deg, #00ffff, #0077ff); color: #fff; padding: 14px 50px; font-size: 18px; width: 100%; max-width: 300px; }
+.calc:hover { transform: scale(1.05); }
+
+.results-container { display: flex; justify-content: center; gap: 20px; margin-top: 35px; flex-wrap: wrap; }
+.result-card {
+    background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+    padding: 20px 30px; text-align: center; min-width: 220px; flex: 1;
+    position: relative; overflow: hidden;
+}
+.result-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, #00ffff, transparent); opacity: 0.8;
+}
+.result-title { font-size: 15px; color: #ccc; margin-bottom: 10px; }
+.result-value { font-size: 36px; font-weight: 900; color: #fff; text-shadow: 0 0 25px rgba(0, 255, 255, 0.6); }
+
+@media (max-width: 600px) {
+    .wrapper { width: 95%; padding: 15px; }
+    .inputs-row { flex-direction: column; gap: 10px; }
+    .subject { padding: 8px; gap: 5px; flex-wrap: wrap; }
+    .subject input.hours { flex: 0 0 20%; }
+    .subject select { flex: 1; }
+    .buttons { flex-direction: column; }
+    .result-card { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<h1>حاسبة المعدل الجامعي</h1>
+
+<div class="wrapper">
+    <h3>معلوماتك السابقة (للتراكمي)</h3>
+    <div class="inputs-row">
+        <input type="number" id="oldGPA" placeholder="المعدل التراكمي الحالي">
+        <input type="number" id="oldHours" placeholder="الساعات المقطوعة">
+    </div>
+
+    <div class="line"></div>
+
+    <h3>مواد هذا الفصل</h3>
+    <div id="list"></div>
+
+    <div class="buttons">
+        <button class="btn add" onclick="addSubject()">+ مادة جديدة</button>
+        <button class="btn clear" onclick="reset()">مسح الكل</button>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="buttons">
+        <button class="btn calc" onclick="calculate()">احسب المعدل</button>
+    </div>
+
+    <div class="results-container">
+        <div class="result-card">
+            <div class="result-title">المعدل الفصلي</div>
+            <div class="result-value" id="termResult">0.00</div>
+        </div>
+        <div class="result-card">
+            <div class="result-title">المعدل التراكمي</div>
+            <div class="result-value" id="cgpaResult" style="color: #00ffff;">0.00</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // نظام النقاط
+    function getPoints(grade) {
+        switch(grade) {
+            case "A+": return 4.00;
+            case "A":  return 3.75;
+            case "A-": return 3.50;
+            case "B+": return 3.25;
+            case "B":  return 3.00;
+            case "B-": return 2.75;
+            case "C+": return 2.50;
+            case "C":  return 2.25;
+            case "C-": return 2.00;
+            case "D+": return 1.75;
+            case "D":  return 1.50;
+            case "D-": return 1.00;
+            case "F":  return 0.00;
+            default:   return -1; 
+        }
+    }
+
+    function addSubject() {
+        let div = document.createElement("div");
+        div.className = "subject";
+        div.innerHTML = `
+            <input type="number" class="hours" placeholder="س" value="3" title="الساعات">
+            <select class="grade">
+                <option value="" disabled selected>الحالية</option>
+                <option>A+</option><option>A</option><option>A-</option>
+                <option>B+</option><option>B</option><option>B-</option>
+                <option>C+</option><option>C</option><option>C-</option>
+                <option>D+</option><option>D</option><option>F</option>
+            </select>
+            <select class="prev-grade">
+                <option value="" selected>معادة؟</option>
+                <option>A+</option><option>A</option><option>A-</option>
+                <option>B+</option><option>B</option><option>B-</option>
+                <option>C+</option><option>C</option><option>C-</option>
+                <option>D+</option><option>D</option><option>F</option>
+            </select>
+            <button class="remove" onclick="this.parentElement.remove()">✕</button>
+        `;
+        document.getElementById("list").appendChild(div);
+    }
+
+    // إضافة 4 مواد افتراضياً
+    for(let i=0; i<4; i++) addSubject();
+
+    function calculate() {
+        let hoursInputs = document.querySelectorAll(".hours");
+        let gradeInputs = document.querySelectorAll(".grade");
+        let prevInputs  = document.querySelectorAll(".prev-grade");
+        
+        // متغيرات للمعدل الفصلي (يحسب بناء على ما تم تحصيله هذا الفصل فقط)
+        let semesterPoints = 0;
+        let semesterHours = 0;
+
+        // متغيرات للمعدل التراكمي (نبدأ من القيم القديمة)
+        let oldGPA = parseFloat(document.getElementById("oldGPA").value) || 0;
+        let oldHours = parseFloat(document.getElementById("oldHours").value) || 0;
+        
+        let cumulativePoints = oldGPA * oldHours;
+        let cumulativeHours = oldHours;
+
+        for(let i=0; i<hoursInputs.length; i++) {
+            let h = parseFloat(hoursInputs[i].value);
+            let currentG = getPoints(gradeInputs[i].value); // العلامة الجديدة
+            let oldG = getPoints(prevInputs[i].value);      // العلامة السابقة
+
+            if(h > 0 && currentG !== -1) {
+                // 1. حساب الفصلي: دائماً نجمع العلامات الجديدة
+                semesterHours += h;
+                semesterPoints += (h * currentG);
+
+                // 2. حساب التراكمي: هنا الفرق
+                if (oldG !== -1) {
+                    // *** حالة المادة المعادة ***
+                    // بناخذ العلامة الأعلى بين القديمة والجديدة
+                    let bestGrade = Math.max(currentG, oldG);
+                    
+                    // المعادلة: شيل نقاط العلامة القديمة من المجموع، وضيف نقاط العلامة الأفضل
+                    // الساعات (cumulativeHours) ما بنضيف عليها اشي لأنها محسوبة من قبل
+                    let pointsDifference = (bestGrade - oldG) * h;
+                    cumulativePoints += pointsDifference;
+                    
+                } else {
+                    // *** حالة مادة جديدة كلياً ***
+                    // ضيف النقاط والساعات للمجموع الكلي
+                    cumulativePoints += (currentG * h);
+                    cumulativeHours += h;
+                }
+            }
+        }
+
+        // إظهار النتائج
+        let termGPA = semesterHours > 0 ? (semesterPoints / semesterHours) : 0;
+        let finalGPA = cumulativeHours > 0 ? (cumulativePoints / cumulativeHours) : 0;
+
+        document.getElementById("termResult").innerText = termGPA.toFixed(2);
+        document.getElementById("cgpaResult").innerText = finalGPA.toFixed(2);
+    }
+
+    function reset() {
+        document.getElementById("list").innerHTML = "";
+        addSubject(); addSubject(); addSubject(); addSubject();
+        document.getElementById("oldGPA").value = "";
+        document.getElementById("oldHours").value = "";
+        document.getElementById("termResult").innerText = "0.00";
+        document.getElementById("cgpaResult").innerText = "0.00";
+    }
+</script>
+
+</body>
+</html>
